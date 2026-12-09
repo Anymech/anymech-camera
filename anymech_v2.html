@@ -386,7 +386,7 @@ const STAGE_CFG={
 /* ── HELPERS ── */
 function _ms_(t0){return Math.round(performance.now()-t0);}
 function tx(id,v){const e=document.getElementById(id);if(e)e.textContent=(v===null||v===undefined)?"-":String(v);}
-function setStatus(msg,cls){const el=document.getElementById("status");el.textContent=msg||"";el.className="status "+(cls||"info");}
+function setStatus(msg,cls){const el=document.getElementById("status");el.textContent=msg||"";el.className="status "+(cls||"info");if(cls==="err"){try{errorSound();}catch(e){}}}
 
 function setShortage(v){
   const el=document.getElementById("dShort");el.className="kv-val";
@@ -426,6 +426,26 @@ function tickSound(){
       g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.18);
       o.connect(g);g.connect(_ac.destination);
       o.start(t+d);o.stop(t+d+0.2);
+    });
+  }catch(e){}
+}
+
+/* ── ERROR SOUND ── low double buzz, clearly different from the tick. Plays on every red error message
+   (OCR failed, rejected, cannot submit, weight/count missing...). */
+function errorSound(){
+  try{
+    unlockAudio();
+    if(!_ac) return;
+    const t=_ac.currentTime;
+    [[240,0],[170,0.22]].forEach(([f,d])=>{
+      const o=_ac.createOscillator(),g=_ac.createGain();
+      o.type="sawtooth";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+d);
+      g.gain.exponentialRampToValueAtTime(0.35,t+d+0.02);
+      g.gain.setValueAtTime(0.35,t+d+0.14);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.2);
+      o.connect(g);g.connect(_ac.destination);
+      o.start(t+d);o.stop(t+d+0.22);
     });
   }catch(e){}
 }
