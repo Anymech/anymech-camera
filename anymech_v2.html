@@ -9,7 +9,7 @@
       --blue:#1a56db;--green:#16a34a;--pink:#c026d3;
       --orange:#d97706;--dark:#111827;--red:#dc2626;
       --bg:#f1f4f9;--card:#fff;--border:#e2e8f0;
-      --text:#0f172a;--muted:#64748b;
+      --text:#0f172a;--muted:#000;
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     body{font-family:system-ui,Arial,sans-serif;background:var(--bg);min-height:100vh;padding:10px 10px 40px;color:var(--text)}
@@ -24,26 +24,23 @@
     .card-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 
     /* STAGE BUTTONS */
-    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
-    .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .sbtn{padding:20px 6px;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:0.3px;text-transform:uppercase;border:2.5px solid transparent;background:#fff;cursor:pointer;transition:transform 0.1s,background 0.12s,color 0.12s;user-select:none;line-height:1.2}
-    .sbtn:active{transform:scale(0.93)}
-    .s-in{color:var(--blue);border-color:var(--blue)}
-    .s-ready{color:var(--pink);border-color:var(--pink)}
-    .s-out{color:var(--green);border-color:var(--green)}
-    .s-extra{color:var(--dark);border-color:var(--dark)}
-    .s-boxes{color:var(--orange);border-color:var(--orange)}
-    .sbtn.sel{color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,0.18)}
-    .s-in.sel{background:var(--blue)}
-    .s-ready.sel{background:var(--pink)}
-    .s-out.sel{background:var(--green)}
-    .s-extra.sel{background:var(--dark)}
-    .s-boxes.sel{background:var(--orange)}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .sbtn{padding:20px 6px;border-radius:14px;font-size:21px;font-weight:900;letter-spacing:0.3px;text-transform:uppercase;border:none;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.25);cursor:pointer;transition:transform 0.08s,box-shadow 0.08s,opacity 0.12s;user-select:none;line-height:1.2;box-shadow:0 7px 0 rgba(0,0,0,0.28),0 12px 22px rgba(0,0,0,0.14)}
+    .sbtn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,0.28),0 5px 10px rgba(0,0,0,0.12)}
+    .s-in{background:linear-gradient(160deg,#2563eb,#1a40c4)}
+    .s-ready{background:linear-gradient(160deg,#d946ef,#a21caf)}
+    .s-out{background:linear-gradient(160deg,#22c55e,#0f7a36)}
+    .s-extra{background:linear-gradient(160deg,#2b2b2b,#000)}
+    .s-boxes{background:linear-gradient(160deg,#f59e0b,#b45309)}
+    /* chosen stage: pressed in, with a white ring */
+    .sbtn.sel{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,0.28),inset 0 0 0 3px rgba(255,255,255,0.85)}
     /* locked stage buttons (until SUBMIT or RESET) */
     .sbtn:disabled{opacity:.4;cursor:not-allowed}
-    .sbtn:disabled:active{transform:none}
+    .sbtn:disabled:active{transform:none;box-shadow:0 7px 0 rgba(0,0,0,0.28),0 12px 22px rgba(0,0,0,0.14)}
     .sbtn.sel:disabled{opacity:1}
-    .sbtn.locked{opacity:.65;border-style:dashed}
+    .sbtn.sel:disabled:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,0.28),inset 0 0 0 3px rgba(255,255,255,0.85)}
+    .sbtn.locked{opacity:.8}
 
     /* PIN BOX (EXTRA WEIGHT unlock) */
     .pinModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center;padding:16px}
@@ -54,10 +51,11 @@
     .pinInput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,.12)}
     .pinMsg{min-height:20px;font-size:12.5px;font-weight:700;color:var(--red);margin:10px 0 4px}
     .pinBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-    .pbtn{padding:16px 8px;border-radius:14px;font-size:16px;font-weight:900;border:none;cursor:pointer;color:#fff;text-transform:uppercase}
+    .pbtn{padding:16px 8px;border-radius:14px;font-size:20px;font-weight:900;border:none;cursor:pointer;color:#fff;text-transform:uppercase;box-shadow:0 6px 0 rgba(0,0,0,0.25);transition:transform 0.08s,box-shadow 0.08s}
+    .pbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,0.25)}
     .pbtn:disabled{opacity:.5;cursor:not-allowed}
-    .pbtn.cancel{background:#64748b}
-    .pbtn.ok{background:linear-gradient(160deg,#16a34a,#0f7a36)}
+    .pbtn.cancel{background:linear-gradient(160deg,#94a3b8,#64748b)}
+    .pbtn.ok{background:linear-gradient(160deg,#22c55e,#0f7a36)}
 
     /* CAMERA FULLSCREEN */
     .camWrap{display:none;position:fixed;inset:0;background:#000;z-index:9990;align-items:center;justify-content:center;padding-bottom:120px}
@@ -70,11 +68,11 @@
 
     /* FIXED CAPTURE BUTTON */
     .btnFixed{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(92vw,420px);z-index:9992}
-    .btnFixedInner{width:100%;padding:22px;border-radius:16px;font-size:20px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;border:none;cursor:pointer;background:linear-gradient(160deg,#2563eb,#1a40c4);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,0.28),0 16px 32px rgba(0,0,0,0.22);transition:transform 0.08s,box-shadow 0.08s;user-select:none}
+    .btnFixedInner{width:100%;padding:22px;border-radius:16px;font-size:24px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;border:none;cursor:pointer;background:linear-gradient(160deg,#2563eb,#1a40c4);color:#fff;box-shadow:0 8px 0 rgba(0,0,0,0.28),0 16px 32px rgba(0,0,0,0.22);transition:transform 0.08s,box-shadow 0.08s;user-select:none}
     .btnFixedInner:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,0.28),0 6px 12px rgba(0,0,0,0.14)}
 
     /* STATUS */
-    .status{font-size:13px;line-height:1.6;white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px 14px;color:#334155;border-left:3px solid var(--border);min-height:44px;font-family:monospace}
+    .status{font-size:13px;line-height:1.6;white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:12px 14px;color:#000;border-left:3px solid var(--border);min-height:44px;font-family:monospace}
     .status.ok{background:#f0fdf4;border-left-color:var(--green);color:#14532d}
     .status.err{background:#fff1f2;border-left-color:var(--red);color:#7f1d1d}
     .status.info{background:#eff6ff;border-left-color:var(--blue);color:#1e3a5f}
@@ -103,7 +101,7 @@
     .overrideLockNote.unlocked{color:var(--green)}
     .overrideInput{width:100%;padding:12px;font-size:22px;font-weight:700;font-family:monospace;border:2px solid var(--border);border-radius:12px;text-align:center;color:var(--blue);outline:none;background:#f8fafc}
     .overrideInput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,0.12)}
-    .overrideInput:disabled{background:#eef0f3;color:#94a3b8;cursor:not-allowed;border-color:#e2e8f0}
+    .overrideInput:disabled{background:#eef0f3;color:#000;cursor:not-allowed;border-color:#e2e8f0}
 
     /* BOXES COUNT INPUT */
     .boxesWrap{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
@@ -122,7 +120,7 @@
     .btn:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,0.18),0 6px 12px rgba(0,0,0,0.10)}
     .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 2px 0 rgba(0,0,0,0.12)}
     .btn:disabled:active{transform:none}
-    .actionBar .btn{margin-bottom:0;padding:18px 8px;font-size:18px}
+    .actionBar .btn{margin-bottom:0;padding:18px 8px;font-size:23px}
     .btn-reset-a{background:linear-gradient(160deg,#dc2626,#a81c1c);color:#fff}
     .btn-submit{background:linear-gradient(160deg,#16a34a,#0f7a36);color:#fff}
 
@@ -138,11 +136,12 @@
     @media(max-width:420px){
       body{padding:8px 8px 32px}
       .appTitle{font-size:22px}
-      .sbtn{padding:18px 4px;font-size:15px;border-radius:11px}
+      .sbtn{padding:18px 4px;font-size:19px;border-radius:11px}
       .kv{grid-template-columns:120px 1fr}
       .kv-val.capW{font-size:26px}
-      .btn{font-size:18px;padding:20px}
-      .btnFixedInner{font-size:18px;padding:20px}
+      .btn{font-size:20px;padding:20px}
+      .actionBar .btn{font-size:21px}
+      .btnFixedInner{font-size:22px;padding:20px}
     }
   </style>
 </head>
@@ -155,7 +154,7 @@
   <!-- STAGE BUTTONS -->
   <div class="card">
 
-    <div class="row2" style="margin-bottom:8px">
+    <div class="row2" style="margin-bottom:16px">
       <button class="sbtn s-in"    id="sIn">IN</button>
       <button class="sbtn s-out"   id="sOut">OUT</button>
     </div>
@@ -223,7 +222,7 @@
 
     <!-- EXTRA WEIGHT — small button at bottom of data card -->
     <button class="sbtn s-extra" id="sExtra"
-            style="width:100%;margin-top:14px;padding:11px;font-size:12px;border-radius:11px">
+            style="width:100%;margin-top:18px;padding:13px;font-size:15px;border-radius:12px">
       ➕ EXTRA WEIGHT
     </button>
   </div>
@@ -398,13 +397,36 @@ function setShortage(v){
   else if(n>0.200) el.innerHTML='<span class="hl-grn">▲ '+n.toFixed(3)+'</span>';
 }
 
+/* ── TICK SOUND ──
+   Phones only allow sound after a tap, and SUBMIT finishes later (after the server answers).
+   So one shared audio object is unlocked on the first tap anywhere on the page, and reused for the tick. */
+let _ac=null;
+function unlockAudio(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!_ac) _ac=new AC();
+    if(_ac.state==="suspended") _ac.resume();
+    const b=_ac.createBuffer(1,1,22050),s=_ac.createBufferSource();
+    s.buffer=b;s.connect(_ac.destination);s.start(0);
+  }catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("touchstart",unlockAudio,{passive:true});
 function tickSound(){
   try{
-    const ac=new(window.AudioContext||window.webkitAudioContext)();
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type="square";o.frequency.value=1200;g.gain.value=0.06;
-    o.connect(g);g.connect(ac.destination);
-    o.start();setTimeout(()=>{o.stop();ac.close();},90);
+    unlockAudio();
+    if(!_ac) return;
+    const t=_ac.currentTime;
+    [[880,0],[1320,0.13]].forEach(([f,d])=>{
+      const o=_ac.createOscillator(),g=_ac.createGain();
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+d);
+      g.gain.exponentialRampToValueAtTime(0.5,t+d+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.18);
+      o.connect(g);g.connect(_ac.destination);
+      o.start(t+d);o.stop(t+d+0.2);
+    });
   }catch(e){}
 }
 
