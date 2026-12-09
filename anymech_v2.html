@@ -215,7 +215,7 @@
     <!-- Boxes count (only for BOXES COUNT stage) -->
     <div class="boxesWrap" id="boxesWrap">
       <label class="boxesLbl">📦 Enter Boxes Count:</label>
-      <input type="number" min="1" step="1" class="boxesInput" id="boxesInput" placeholder="0"/>
+      <input type="number" min="0" step="1" class="boxesInput" id="boxesInput" placeholder="0"/>
     </div>
 
     <!-- Extra weight note -->
@@ -282,7 +282,7 @@ window.onerror=function(msg,s,l,c){
   return false;
 };
 
-const BACKEND_URL="https://script.google.com/macros/s/AKfycbymbEpXxAPNR7Wm7CXgITDqQX7hrKPMXUuaM1ajfowX42S4nzXRn_rprj7FBGUqaC_xEA/exec";
+const BACKEND_URL="https://script.google.com/macros/s/AKfycbyAdQo3Q6MzHbWithUC2SpCvjsXsXPGdwMj6why7Ja52jwhVeTygdXvbpmYz0vDYHbHBg/exec";
 
 /* ── WEIGHT-CORRECTION LOCK ──
    The "Weight wrong? Correct it here" box stays locked (not editable)
@@ -893,8 +893,8 @@ async function onSubmit(){
   if(isBoxes){
     // BOXES COUNT: get count from input
     const cnt=parseInt(document.getElementById("boxesInput").value,10);
-    if(!cnt||cnt<1){
-      setStatus("⚠️ Please enter a valid Boxes Count.","err");
+    if(isNaN(cnt)||cnt<0){
+      setStatus("⚠️ Please enter a valid Boxes Count (0 or more).","err");
       document.getElementById("boxesInput").focus();return;
     }
     value=cnt;
